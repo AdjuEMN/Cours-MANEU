@@ -1,0 +1,228 @@
+
+<style>
+  h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  .app{font-family:var(--font-sans);max-width:380px;margin:0 auto;min-height:600px;display:flex;flex-direction:column}
+  .screen{display:none;flex-direction:column;flex:1}
+  .screen.active{display:flex}
+  .topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:12px 16px;display:flex;align-items:center;gap:12px;min-height:52px}
+  .topbar-title{font-size:14px;font-weight:500;color:var(--color-text-primary);flex:1}
+  .back-btn{background:none;border:none;cursor:pointer;color:var(--color-text-secondary);font-size:20px;display:flex;align-items:center;padding:0 4px}
+  .back-btn:hover{color:var(--color-text-primary)}
+  .content{flex:1;padding:16px;overflow-y:auto;background:var(--color-background-tertiary)}
+  .badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 10px;border-radius:var(--border-radius-md);letter-spacing:.03em}
+  .badge-1{background:#E1F5EE;color:#085041}
+  .badge-2{background:#E6F1FB;color:#0C447C}
+  .badge-3{background:#FAECE7;color:#712B13}
+  .level-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;gap:12px;transition:border-color .15s}
+  .level-card:hover{border-color:var(--color-border-secondary)}
+  .level-icon{width:44px;height:44px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+  .icon-1{background:#E1F5EE}
+  .icon-2{background:#E6F1FB}
+  .icon-3{background:#FAECE7}
+  .level-info{flex:1;min-width:0}
+  .level-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .level-sub{font-size:12px;color:var(--color-text-secondary)}
+  .course-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px;cursor:pointer;margin-bottom:8px;display:flex;align-items:center;gap:12px;transition:border-color .15s}
+  .course-card:hover{border-color:var(--color-border-secondary)}
+  .course-icon{width:36px;height:36px;border-radius:var(--border-radius-md);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .course-info{flex:1}
+  .course-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:2px}
+  .course-meta{font-size:12px;color:var(--color-text-secondary)}
+  .chevron{color:var(--color-text-tertiary);font-size:16px}
+  .hero{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:16px}
+  .hero-logo{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .logo-img{width:52px;height:52px;object-fit:contain;flex-shrink:0}
+  .school-name{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.35;letter-spacing:.01em}
+  .school-sub{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+  .hero-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+  .section-label{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin:0 0 10px}
+  .tab-bar{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);padding:0 16px}
+  .tab{flex:1;padding:12px 0;font-size:14px;color:var(--color-text-secondary);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-0.5px;font-family:var(--font-sans)}
+  .tab.active{color:#0F6E56;border-bottom-color:#0F6E56;font-weight:500}
+  .tab-content{display:none;flex:1;padding:16px;background:var(--color-background-tertiary);overflow-y:auto}
+  .tab-content.active{display:block}
+  .prose{font-size:14px;color:var(--color-text-primary);line-height:1.75}
+  .prose h3{font-size:15px;font-weight:500;margin:16px 0 8px}
+  .prose p{margin-bottom:12px}
+  .prose ul{padding-left:18px;margin-bottom:12px}
+  .prose ul li{margin-bottom:6px}
+  .pdf-zone{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);background:var(--color-background-primary);padding:20px;text-align:center}
+  .pdf-label{font-size:13px;color:var(--color-text-secondary);margin-bottom:12px}
+  .upload-btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:8px 16px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);cursor:pointer;color:var(--color-text-primary);font-family:var(--font-sans)}
+  .upload-btn:hover{background:var(--color-background-secondary)}
+  #pdf-viewer{width:100%;min-height:400px;border:none;border-radius:var(--border-radius-md);margin-top:12px;display:none}
+  .stat-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px}
+  .stat-val{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+  .stat-lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px;line-height:1.4}
+  .search-wrap{position:relative;margin-bottom:14px}
+  .search-input{width:100%;padding:8px 12px 8px 36px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);font-size:14px;color:var(--color-text-primary);font-family:var(--font-sans)}
+  .search-ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--color-text-tertiary);font-size:16px;pointer-events:none}
+</style>
+<h2 class="sr-only">Application de cours — École de Manœuvre et de Navigation, 3 niveaux MANEU</h2>
+
+<div class="app">
+
+<!-- ACCUEIL -->
+<div id="s-home" class="screen active">
+  <div class="hero">
+    <div class="hero-logo">
+      <img class="logo-img" src="data:image/png;base64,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" alt="Patch École de Manœuvre et de Navigation">
+      <div>
+        <div class="school-name">ECOLE DE MANOEUVRE<br>ET DE NAVIGATION</div>
+        <div class="school-sub">Plateforme de cours</div>
+      </div>
+    </div>
+    <p class="hero-desc">Accès à l'ensemble des supports de formation, disponibles à tout moment, sur tous vos appareils.</p>
+  </div>
+  <div class="content">
+    <div class="stat-row">
+      <div class="stat"><div class="stat-val">3</div><div class="stat-lbl">Niveaux de formation MANEU</div></div>
+      <div class="stat"><div class="stat-val">12</div><div class="stat-lbl">Cours disponibles</div></div>
+    </div>
+    <div class="section-label">Choisir un niveau</div>
+    <div class="level-card" onclick="goLevel(1)">
+      <div class="level-icon icon-1">⚓</div>
+      <div class="level-info">
+        <div class="level-title">Niveau 1 — FEM MOPONT</div>
+        <div class="level-sub">4 cours · Equipier de manœuvre</div>
+      </div>
+      <i class="ti ti-chevron-right chevron" aria-hidden="true"></i>
+    </div>
+    <div class="level-card" onclick="goLevel(2)">
+      <div class="level-icon icon-2">🧭</div>
+      <div class="level-info">
+        <div class="level-title">Niveau 2 — BAT MANEU</div>
+        <div class="level-sub">4 cours · Maître adjoint de pont</div>
+      </div>
+      <i class="ti ti-chevron-right chevron" aria-hidden="true"></i>
+    </div>
+    <div class="level-card" onclick="goLevel(3)">
+      <div class="level-icon icon-3">⭐</div>
+      <div class="level-info">
+        <div class="level-title">Niveau 3 — BS MANEU</div>
+        <div class="level-sub">4 cours · Maître de pont</div>
+      </div>
+      <i class="ti ti-chevron-right chevron" aria-hidden="true"></i>
+    </div>
+  </div>
+</div>
+
+<!-- NIVEAU -->
+<div id="s-level" class="screen">
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()" aria-label="Retour"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+    <span class="topbar-title" id="level-title"></span>
+    <span class="badge" id="level-badge"></span>
+  </div>
+  <div class="content">
+    <div class="search-wrap">
+      <i class="ti ti-search search-ico" aria-hidden="true"></i>
+      <input class="search-input" id="search-input" type="search" placeholder="Rechercher un cours…" oninput="filterCourses(this.value)">
+    </div>
+    <div id="course-list"></div>
+  </div>
+</div>
+
+<!-- COURS -->
+<div id="s-course" class="screen">
+  <div class="topbar">
+    <button class="back-btn" onclick="goBack()" aria-label="Retour"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+    <span class="topbar-title" id="course-title-bar" style="font-size:13px"></span>
+  </div>
+  <div style="background:var(--color-background-primary);padding:12px 16px 0">
+    <div id="course-header-badge"></div>
+    <div id="course-header-title" style="font-size:17px;font-weight:500;color:var(--color-text-primary);margin:6px 0 12px;line-height:1.35"></div>
+  </div>
+  <div class="tab-bar">
+    <button class="tab active" onclick="switchTab('text',this)">Contenu du cours</button>
+    <button class="tab" onclick="switchTab('pdf',this)">Documents PDF</button>
+  </div>
+  <div class="tab-content active" id="tab-text">
+    <div class="prose" id="course-body"></div>
+  </div>
+  <div class="tab-content" id="tab-pdf">
+    <div class="pdf-zone">
+      <p class="pdf-label">Charger un document PDF associé à ce cours</p>
+      <label class="upload-btn"><i class="ti ti-upload" aria-hidden="true"></i> Sélectionner un PDF <input type="file" accept=".pdf" style="display:none" onchange="loadPDF(this)"></label>
+      <iframe id="pdf-viewer"></iframe>
+      <p id="pdf-hint" style="font-size:12px;color:var(--color-text-secondary);margin-top:10px">Aucun document chargé</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const DATA={
+  1:{title:"Niveau 1 — FEM MOPONT",badge:"Niveau 1",badgeClass:"badge-1",icon:"icon-1",
+    courses:[
+      {title:"Cours 1",meta:"FEM MOPONT · À renseigner",icon:"⚓",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"},
+      {title:"Cours 2",meta:"FEM MOPONT · À renseigner",icon:"⚓",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"},
+      {title:"Cours 3",meta:"FEM MOPONT · À renseigner",icon:"⚓",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"},
+      {title:"Cours 4",meta:"FEM MOPONT · À renseigner",icon:"⚓",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"}
+    ]},
+  2:{title:"Niveau 2 — BAT MANEU",badge:"Niveau 2",badgeClass:"badge-2",icon:"icon-2",
+    courses:[
+      {title:"Cours 1",meta:"BAT MANEU · À renseigner",icon:"🧭",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"},
+      {title:"Cours 2",meta:"BAT MANEU · À renseigner",icon:"🧭",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"},
+      {title:"Cours 3",meta:"BAT MANEU · À renseigner",icon:"🧭",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"},
+      {title:"Cours 4",meta:"BAT MANEU · À renseigner",icon:"🧭",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"}
+    ]},
+  3:{title:"Niveau 3 — BS MANEU",badge:"Niveau 3",badgeClass:"badge-3",icon:"icon-3",
+    courses:[
+      {title:"Cours 1",meta:"BS MANEU · À renseigner",icon:"⭐",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"},
+      {title:"Cours 2",meta:"BS MANEU · À renseigner",icon:"⭐",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"},
+      {title:"Cours 3",meta:"BS MANEU · À renseigner",icon:"⭐",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"},
+      {title:"Cours 4",meta:"BS MANEU · À renseigner",icon:"⭐",body:"<h3>Contenu à venir</h3><p>Le contenu de ce cours sera ajouté prochainement.</p>"}
+    ]}
+};
+let currentLevel=1,currentCourse=0;
+function goHome(){show('s-home');document.getElementById('search-input').value='';}
+function goLevel(n){
+  currentLevel=n;const d=DATA[n];
+  document.getElementById('level-title').textContent=d.title;
+  const b=document.getElementById('level-badge');b.textContent=d.badge;b.className='badge '+d.badgeClass;
+  renderCourses(d.courses);show('s-level');
+}
+function renderCourses(list){
+  const el=document.getElementById('course-list');el.innerHTML='';
+  if(!list.length){el.innerHTML='<p style="color:var(--color-text-secondary);font-size:14px;text-align:center;padding:24px 0">Aucun cours trouvé</p>';return;}
+  list.forEach((c,i)=>{
+    el.innerHTML+=`<div class="course-card" onclick="goCourse(${i})">
+      <div class="course-icon ${DATA[currentLevel].icon}">${c.icon}</div>
+      <div class="course-info"><div class="course-title">${c.title}</div><div class="course-meta">${c.meta}</div></div>
+      <i class="ti ti-chevron-right chevron" aria-hidden="true"></i></div>`;
+  });
+}
+function filterCourses(q){
+  const all=DATA[currentLevel].courses;
+  renderCourses(q?all.filter(c=>c.title.toLowerCase().includes(q.toLowerCase())):all);
+}
+function goCourse(i){
+  currentCourse=i;const c=DATA[currentLevel].courses[i];const d=DATA[currentLevel];
+  document.getElementById('course-title-bar').textContent=c.title;
+  document.getElementById('course-header-title').textContent=c.title;
+  document.getElementById('course-header-badge').innerHTML=`<span class="badge ${d.badgeClass}">${d.badge}</span>`;
+  document.getElementById('course-body').innerHTML=c.body;
+  document.getElementById('pdf-viewer').style.display='none';
+  document.getElementById('pdf-hint').textContent='Aucun document chargé';
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',i===0));
+  document.querySelectorAll('.tab-content').forEach((t,i)=>t.classList.toggle('active',i===0));
+  show('s-course');
+}
+function goBack(){show('s-level');}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function switchTab(name,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');document.getElementById('tab-'+name).classList.add('active');
+}
+function loadPDF(input){
+  const f=input.files[0];if(!f)return;
+  const v=document.getElementById('pdf-viewer');
+  v.src=URL.createObjectURL(f);v.style.display='block';
+  document.getElementById('pdf-hint').textContent=f.name;
+}
+</script>
